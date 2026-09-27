@@ -5,7 +5,7 @@
 **Geodesic path sensitivity, uncertainty propagation, and replayable inspection
 planning for curved-surface engineering.**
 
-[notations.io](https://notations.io) · [Notations Design Terminal](https://github.com/giasonpooni/Notations-Design-Terminal) · [Numerical reference](NUMERICAL_REFERENCE.md) · [Component interfaces](docs/STACK_ROLE.md)
+[notations.io](https://notations.io) · [Notations Engineering Terminal](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Numerical reference](NUMERICAL_REFERENCE.md) · [Component interfaces](docs/STACK_ROLE.md)
 
 **Curved Surface Runtime** is developed as a **Notation Systems project**.
 Notation Systems builds scientific and industrial tooling that connects models,
@@ -14,7 +14,7 @@ focused geometry instrument: how an error in a path's starting position or
 heading propagates along a curved surface, with explicit numerical and
 first-order-validity limits. It is not a general-purpose physics engine.
 
-The project remains independently usable. **Notations Design Terminal** organizes
+The project remains independently usable. **Notations Engineering Terminal** organizes
 investigations and exposes supported tools; this repository owns the geodesic/Jacobi
 calculation and its versioned transfer-record boundary. Clients and adapters consume
 those records rather than replacing the solver or its verification rules.
