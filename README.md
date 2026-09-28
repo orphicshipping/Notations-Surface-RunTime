@@ -69,6 +69,10 @@ availability, evidence-admission rule or release authority.
 
 ## Quickstart and technical reference
 
+For direct array use, see [NumPy microtools](docs/NUMPY_MICROTOOLS.md):
+`sample_geodesic`, explicit display export, and optional engine consumers.
+These reference-path tools do not replace the existing retained-operation contracts.
+
 The complete existing installation instructions, experiments, equations,
 validation scope and implementation notes are preserved **verbatim** in
 [TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md). Relative documentation and
@@ -85,6 +89,7 @@ workbench. This repository retains its own mathematics, tests and implementation
 independent project umbrella, not a claim of ownership over third-party tools
 or inherited code. Contributor and upstream copyright notices remain in force.
 
+The code is distributed under the **Mozilla Public License 2.0 (MPL-2.0)**.
 The existing [LICENSE](LICENSE), source notices and third-party terms continue
 to govern the code and included materials. This documentation update does not
 relicense the project, add a blanket “all rights reserved” restriction, or
