@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Real TransferRecord producer tests; native execution belongs to CIW/SCR."""
 
 import math
