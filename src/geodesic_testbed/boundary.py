@@ -281,7 +281,6 @@ __all__ = [
     "CURVATURE_INTERPOLATIONS",
     "PATH_GEOMETRY_SCHEMA",
     "SAMPLING_POLICIES",
-    "SAMPLING_POLICIES",
     "UPSTREAM_STATUS",
     "PathGeometryArtefact",
     "SamplingPolicy",
