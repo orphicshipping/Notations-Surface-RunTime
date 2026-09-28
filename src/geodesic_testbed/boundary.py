@@ -145,6 +145,7 @@ CONTRACT: tuple[str, ...] = (
 #: in :data:`SUBSTRATE` consumes them.
 INSTRUMENT_FACING: tuple[str, ...] = (
     "geodesic_testbed.polyglot",
+    "geodesic_testbed.polyglot_uncertainty",
     "geodesic_testbed.engine.observation_model",
     "geodesic_testbed.engine.output_covariance",
     "geodesic_testbed.engine.planning",
