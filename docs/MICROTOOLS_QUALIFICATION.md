@@ -6,66 +6,83 @@ explicitly pinned controller integration. No NET provider pin is changed here.
 
 ## Full-checkout regressions found
 
-The original PR #8 run `36476577847` passed its scientific numerical suite,
-artefact regeneration, determinism, and wheel checks, but failed the contract
-jobs. The failures were not numerical-kernel failures:
+Original PR #8 run `36476577847` passed numerical science, artefact generation,
+determinism and wheel checks, but failed contract jobs. The repairs preserve
+requirements rather than removing checks: register new modules in the existing
+layer inventory; point seven unchanged numerical bound assertions at their new
+home, `TECHNICAL_REFERENCE.md`; scan both root documents for claims; and name
+the actual Mozilla Public License 2.0 in the README. No bound, comparison,
+check family or slack requirement was relaxed. Additional AST checks prohibit
+contracts and substrate from importing display code or bpy. A subsequently
+observed Ruff SIM300 failure in the added role assertion was also corrected.
 
-* Three new modules were missing from the existing mandatory layer inventory.
-  `numpy_api` now belongs to the substrate; `polyline_view` and `blender_view`
-  are consumers. Completeness checks remain mandatory. Additional AST checks
-  forbid canonical contracts and substrate modules from importing display code
-  or `bpy`, including relative import forms.
-* The simplified README moved seven quoted bounds to `TECHNICAL_REFERENCE.md`.
-  The bound tests now read that document; every bound, comparison direction,
-  report/check family, and slack test is unchanged. Both root documents are
-  scanned for report counts/schema claims, with a new coverage assertion.
-* The README now states the actual Mozilla Public License 2.0 name. The licence
-  file and source licences are unchanged; no licensing test is removed.
+## Dependency conflict found by real installation
 
-## New executable qualifications
+Run `36479254364` passed installed CSR/JSPT composition on Linux and Windows.
+Its Blender installation failed: bpy 4.5.3 requires NumPy >=1.26,<2, whereas
+CSR declares NumPy >=2. No native Blender assertion ran in that failed job.
+The solution is not a forced incompatible installation or a weaker CSR pin.
 
-`.github/workflows/microtools-native.yml` installs real packages, not stub
-initializers or mocked numerical kernels. Original full-suite CI is unchanged.
-Its actions are pinned by commit. Dependency versions/environment and checkout
-SHAs are recorded with the reports. This is not a fully locked OS environment.
+`src/csr_polyline_view.py` now owns the display reader and Blender construction
+operation, using only the standard library until an explicit bpy call. The
+scientific `polyline_view` and `blender_view` modules delegate to it, preserving
+their public functions and the NumPy return type of scientific `validate_view`.
+The one-file consumer is included in the normal CSR wheel but may be copied,
+with its MPL notice, into an independent engine script environment. It imports
+no CSR package, NumPy, or JSPT. This is a display adapter, not another solver,
+state store, public package-index project, or runtime controller.
 
-**Blender:** Python 3.11, `bpy==4.5.3`, NumPy 2.3.5, Ubuntu 24.04. The native
-Blender wheel is verified against its PyPI SHA-256 before installation. The
-Blender Foundation distributes this real Blender Python module; it is not the
-mock used by the ordinary unit tests. `tools/check_blender_microtools.py`
-checks all three surfaces, actual float32 mesh vertices, wire edges, metadata,
-name collisions, unchanged inputs, invalid-input refusal, allocation-failure
-cleanup, and preservation of pre-existing scene datablocks. The supplied link
-failure is deliberate fault injection; the Blender allocations being cleaned
-up are real. The script fails when Blender is missing or the declared version
-differs. Output is written only after the checks pass.
+The format is JSON-native: nested lists and builtin finite numbers. Mixed
+booleans/strings are refused elementwise, as are duplicate keys and excessive
+nesting. Numeric arrays remain accepted by the scientific sampling API, not
+implicitly coerced by the display reader. Source/result identity remains a
+caller reference, not a certificate or authenticity claim.
 
-This qualifies the **native datablock API**, not interactive UI behavior,
-rendered pixels, GPU drivers, throughput, or physical accuracy. Godot and Bevy
-remain separately unqualified in this increment.
+## Executable qualification profiles
 
-**Cross-provider composition:** Python 3.13 / NumPy 2.3.5 on Linux and Windows.
-CSR is built from this PR checkout. JSPT is pinned to
+`.github/workflows/microtools-native.yml` uses pinned actions, retained checkout
+identities, dependency installation reports, environment lists and JSON results.
+The OS and all transitive dependencies are not claimed to be fully locked.
+
+**Blender:** Ubuntu 24.04 / Python 3.11, two isolated environments. The scientific
+environment installs CSR normally with NumPy 2.3.5 and exports three 101-point
+fixtures. The consumer is copied from the installed wheel and compared bytewise
+with its source. The engine environment installs the SHA-256-checked bpy 4.5.3
+wheel with NumPy 1.26.4 and no scientific provider. Its test asserts that CSR and
+JSPT are absent. It reads the exported JSON and checks actual float32 vertices,
+wire topology, metadata, collision preservation, invalid-input refusal, real
+allocation cleanup after an injected link failure, and preservation of existing
+scene datablocks. Fixture and consumer SHA-256 values accompany the report.
+
+This qualifies native datablock behavior, not rendered pixels, UI behavior,
+GPU drivers, frame-time throughput or physical accuracy. Missing engines,
+providers, wrong versions or failed checks fail the job rather than skipping.
+Godot and Bevy remain native-unqualified templates in this increment.
+
+**Composition:** Python 3.13 / NumPy 2.3.5 on Linux and Windows. CSR is installed
+from this PR checkout. JSPT is pinned to
 `ca2bb547188f019e853290819e71d821405e268c` in
-`giasonpooni/Jacobian-Sensitivity-Testbed`. Both packages are installed normally,
-without editable source overrides. The example compares endpoint means,
-heading Jacobians, and first-order covariances against independent analytical
-references on all three surfaces. No scientific implementation is copied
-between providers. Missing providers fail instead of skipping or substituting
-fixtures. These runs do not exercise NET and do not mint evidence, operation,
-execution, or verification identities.
+`giasonpooni/Jacobian-Sensitivity-Testbed`. No editable source overrides or stub
+package initializers are used. Endpoint mean, heading Jacobian, and first-order
+covariance are compared with analytical references on all three surfaces.
+No mathematical implementation is copied between providers and no NET session
+or scientific verification identity is invented by this check.
 
-With the declared packages available:
+For the separated Blender profile, generate with the science interpreter, then
+consume with the engine interpreter and only the portable file on PYTHONPATH:
 
 ```bash
-python tools/check_blender_microtools.py blender-native.json
-python examples/engines/compose_heading_uncertainty.py composition.json
+python tools/export_blender_fixtures.py fixtures
+# In the engine environment:
+python tools/check_blender_microtools.py fixtures blender-native.json
 ```
 
-Both writers use create-only output files. CI retains JSON reports, dependency
-installation reports, exact checkouts, and environment lists for 30 days.
-Native and full-suite results must be inspected at the exact PR revision;
-the existence of this workflow or guide is not a passing result. At commit
-creation these jobs have not yet run; observed outcomes belong in the PR log.
+Standalone/local tests: 47 portable-consumer tests passed on Python 3.13.5,
+including an isolated `-I -S` process with site-packages disabled. This is not
+native engine execution or the full scientific suite. Existing PR CI remains
+the complete regression gate; inspect its exact revision and result. At this
+commit's creation, the corrected two-environment native job has not yet run.
+Observed later outcomes belong in the PR log, not inferred from this guide.
 
-External installation reference: https://pypi.org/project/bpy/4.5.3/
+Reports use create-only paths; CI retains uploaded artifacts for 30 days.
+External wheel reference: https://pypi.org/project/bpy/4.5.3/

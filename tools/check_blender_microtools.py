@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Exercise real Blender datablocks; fail rather than skip when bpy is absent."""
+"""Exercise real Blender datablocks from separately exported scientific data."""
 
 from __future__ import annotations
 
@@ -7,27 +7,30 @@ import argparse
 import copy
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import platform
+import struct
 from pathlib import Path
 from types import SimpleNamespace
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fixtures", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
 
     import bpy
-    import numpy as np
 
-    import geodesic_testbed.blender_view as consumer
-    import geodesic_testbed.numpy_api as geometry
-    import geodesic_testbed.polyline_view as transport
+    import csr_polyline_view as consumer
 
     if bpy.app.version != (4, 5, 3):
         raise RuntimeError("This qualification profile requires Blender 4.5.3")
-    checks = []
+    if any(importlib.util.find_spec(name) is not None
+           for name in ("geodesic_testbed", "sensitivity")):
+        raise RuntimeError("Native viewer environment must not contain scientific providers")
+    checks = ["scientific-providers-absent"]
 
     def require(condition, name):
         if not condition:
@@ -36,6 +39,9 @@ def main() -> None:
 
     def counts():
         return len(bpy.data.objects), len(bpy.data.meshes), len(bpy.data.collections)
+
+    def float32(value):
+        return struct.unpack("f", struct.pack("f", value))[0]
 
     before = counts()
     collection = bpy.data.collections.new("CSR qualification collection")
@@ -46,6 +52,7 @@ def main() -> None:
     baseline = counts()
     created = []
     results = []
+    fixture_digests = {}
 
     def remove(obj):
         mesh = obj.data
@@ -53,43 +60,46 @@ def main() -> None:
         bpy.data.meshes.remove(mesh)
 
     try:
-        for curvature in (0, 1, -1):
-            path = geometry.sample_geodesic(curvature, np.linspace(0.0, 2.0, 101))
-            source = path.positions.copy()
-            reference = f"caller-result-{curvature}"
-            view = transport.loads_view(transport.dumps_view(
-                transport.to_polyline_view(path, source_result_id=reference),
-            ))
+        for filename, curvature in (("plane.json", 0), ("sphere.json", 1),
+                                    ("hyperbolic.json", -1)):
+            raw = (args.fixtures / filename).read_bytes()
+            fixture_digests[filename] = hashlib.sha256(raw).hexdigest()
+            view = consumer.loads_view(raw.decode("utf-8"))
+            require(view["curvature"] == curvature and len(view["positions"]) == 101,
+                    f"{curvature}:fixture-profile")
+            source = copy.deepcopy(view["positions"])
             retained = copy.deepcopy(view)
-            obj = consumer.create_polyline(view, name=sentinel.name, collection=collection)
+            obj = consumer.create_blender_polyline(
+                view, name=sentinel.name, collection=collection,
+            )
             created.append(obj)
-            actual = np.empty(path.positions.size, dtype=np.float64)
-            obj.data.vertices.foreach_get("co", actual)
-            actual = actual.reshape((-1, 3))
-            expected = source.astype(np.float32).astype(np.float64)
-            np.testing.assert_array_equal(actual, expected)
-            checks.append(f"{curvature}:real-vertex-readback")
+            actual = [list(vertex.co) for vertex in obj.data.vertices]
+            expected = [[float32(value) for value in point] for point in source]
+            require(actual == expected, f"{curvature}:real-vertex-readback")
             require(len(obj.data.edges) == 100 and len(obj.data.polygons) == 0,
                     f"{curvature}:wire-topology")
             edges = [tuple(edge.vertices) for edge in obj.data.edges]
             require(edges == [(i, i + 1) for i in range(100)], f"{curvature}:edge-order")
             require(obj.name != sentinel.name and collection.objects.get(sentinel.name) == sentinel,
                     f"{curvature}:name-collision-does-not-replace")
-            require(obj["csr_source_result_id"] == reference
+            require(obj["csr_source_result_id"] == f"caller-result-{curvature}"
                     and obj["csr_role"] == "visualization-only"
                     and obj["csr_coordinates"] == view["coordinates"]
                     and obj["csr_units"] == view["units"], f"{curvature}:metadata")
-            np.testing.assert_array_equal(path.positions, source)
             require(view == retained, f"{curvature}:input-unchanged")
             results.append({
                 "curvature": curvature, "vertices": len(actual), "edges": len(edges),
-                "max_float32_display_error": float(np.max(np.abs(actual - source))),
+                "max_float32_display_error": max(
+                    abs(a - b) for p, q in zip(actual, source, strict=True)
+                    for a, b in zip(p, q, strict=True)
+                ),
             })
             remove(created.pop())
             require(counts() == baseline, f"{curvature}:scoped-cleanup")
 
-        view = transport.to_polyline_view(geometry.sample_geodesic(0, [0.0, 1.0]))
-        obj = consumer.create_polyline(view, collection=collection)
+        view = consumer.loads_view((args.fixtures / "plane.json").read_text(encoding="utf-8"))
+        view["source_result_id"] = None
+        obj = consumer.create_blender_polyline(view, collection=collection)
         created.append(obj)
         require("csr_source_result_id" not in obj, "missing-reference-not-invented")
         remove(created.pop())
@@ -97,7 +107,7 @@ def main() -> None:
         invalid = copy.deepcopy(view)
         invalid["role"] = "verified"
         try:
-            consumer.create_polyline(invalid, collection=collection)
+            consumer.create_blender_polyline(invalid, collection=collection)
         except ValueError:
             pass
         else:
@@ -108,7 +118,7 @@ def main() -> None:
             raise RuntimeError("intentional link failure")
 
         try:
-            consumer.create_polyline(view, collection=SimpleNamespace(
+            consumer.create_blender_polyline(view, collection=SimpleNamespace(
                 objects=SimpleNamespace(link=fail_link),
             ))
         except RuntimeError as exc:
@@ -126,13 +136,10 @@ def main() -> None:
         "scope": "native-blender-datablocks; no rendered-image or physical validation",
         "status": "passed", "blender": bpy.app.version_string,
         "python": platform.python_version(), "platform": platform.platform(),
-        "numpy": np.__version__,
-        "csr_package_version": importlib.metadata.version("curved-surface-geodesic-sensitivity"),
-        "provider_files_sha256": {
-            module.__name__: hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
-            for module in (consumer, geometry, transport)
-        },
-        "checks": checks, "results": results,
+        "engine_numpy": importlib.metadata.version("numpy"),
+        "scientific_providers_installed": False,
+        "consumer_sha256": hashlib.sha256(Path(consumer.__file__).read_bytes()).hexdigest(),
+        "fixture_sha256": fixture_digests, "checks": checks, "results": results,
     }
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)

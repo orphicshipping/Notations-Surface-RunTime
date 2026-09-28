@@ -11,7 +11,7 @@ import pytest
 from geodesic_testbed.boundary import CONSUMERS, CONTRACT, SUBSTRATE
 
 ROOT = Path(__file__).resolve().parents[1] / "src"
-DISPLAY = {"geodesic_testbed.polyline_view", "geodesic_testbed.blender_view"}
+DISPLAY = {"geodesic_testbed.polyline_view", "geodesic_testbed.blender_view", "csr_polyline_view"}
 
 
 def _imports(source: str, module: str) -> set[str]:
@@ -33,7 +33,7 @@ def _imports(source: str, module: str) -> set[str]:
 
 def test_microtool_layer_roles_remain_explicit():
     assert "geodesic_testbed.numpy_api" in SUBSTRATE
-    assert DISPLAY <= set(CONSUMERS)
+    assert set(CONSUMERS) >= DISPLAY
     assert not DISPLAY & set(CONTRACT)
 
 
@@ -49,6 +49,7 @@ def test_numerics_and_contracts_do_not_import_display_consumers(module):
     "from ..blender_view import create_polyline",
     "from .. import blender_view",
     "import geodesic_testbed.blender_view",
+    "from csr_polyline_view import loads_view",
 ])
 def test_display_dependency_detector_catches_relative_and_absolute_imports(statement):
     assert _imports(statement, "geodesic_testbed.engine.spaceforms") & DISPLAY

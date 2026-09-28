@@ -168,6 +168,7 @@ CONSUMERS: tuple[str, ...] = (
     "geodesic_testbed.reports",
     "geodesic_testbed.polyline_view",
     "geodesic_testbed.blender_view",
+    "csr_polyline_view",
 )
 
 #: The harness: the experiment stages, the figures, the entry points, and this
