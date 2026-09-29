@@ -1,10 +1,14 @@
 # Notations Surface Runtime
 
-**Surface Path: explore paths on curved surfaces and how small changes alter their trajectories.**
+**Surface Path: compute paths on supported curved surfaces and examine how initial errors propagate.**
 
-[Notation Systems](#notation-systems) · [Technical reference](TECHNICAL_REFERENCE.md) ·
-[Documentation](docs) · [Contribution guide](CONTRIBUTING.md) ·
-[Copyright and licence](#copyright-and-attribution)
+[Technical reference and setup](TECHNICAL_REFERENCE.md) · [Research profile](#research-profile) · [Documentation](docs) · [Contributing](CONTRIBUTING.md) · [Licence](LICENSE)
+
+How does a small change in initial position or heading affect a path farther along a surface? CSR connects a declared surface and initial conditions to a numerical trajectory, first-order variation, uncertainty and inspectable checks.
+
+![Surface Path: Curved Surface Runtime parametric-surface testbed](figures/surfaces-testbed-v1.png)
+
+*Repository experiment figure—not gameplay footage or a physical measurement.*
 
 ## NET micro-tool
 
@@ -16,72 +20,38 @@
 | Existing runtime | Curved Surface Runtime / CSR; `geodesic_testbed` |
 | Current scope | Numerical trajectories, first-order variation and uncertainty experiments on supported surface models |
 
-The friendly name describes the geometry capability to expose through
-[Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal).
-The operation name is an interface target, **not a newly implemented command or
-proof of an installed adapter**. Existing documented interfaces remain the
-runnable entry points. Surface Path handles the declared curved-surface models;
-**Mesh Path** is the separate tool name for intrinsic paths on supported meshes.
-
-How does a small change in a path's initial position or heading propagate as
-the path moves along a curved surface? CSR studies that question using declared
-surface models, numerical trajectories and first-order variation.
-
-![Surface Path: Curved Surface Runtime parametric-surface testbed](figures/surfaces-testbed-v1.png)
-
-*Repository experiment figure; not gameplay footage or a physical measurement.*
+The operation name is an interface target, **not a newly installed command or adapter**. Use the documented runtime interfaces. Surface Path handles declared surface models; Mesh Path is a separate capability for intrinsic paths on supported meshes. This is not an arbitrary Blender-mesh importer or a universal navigation solver.
 
 ## Notation Systems
 
-**Notation Systems develops evidence-backed industrial intelligence, computational instrumentation and tooling for physical systems.** Its purpose is to connect domain expertise, observations and declared models to inspectable computation, justified decisions and bounded production work.
+**Frontier Tooling and Instrumentation for Digital Futures.** Notation Systems develops computational instruments and operational tooling that connect scientific methods, specialized computation and human expertise.
 
-The industrial domains remain **PAYLOAD** (organizations, facilities, materials, shipments and networks, including Caravan), **LANDSHARK** (land/site, ownership/use and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM retain governed industrial evidence/state responsibilities; Dossier Services packages scoped service outputs. NET is the shared workbench/control plane, not a replacement for those authorities or specialist mathematics.
-
-**Cartesian Graphics** is the firm's games, graphics, physics and simulation studio/label: 1792 primary, Garibaldi secondary, Geronimo on hold. Manufacturing, robotics, materials/chemistry, GIS/remote sensing, DSP and analytics are engineering workload families, not additional public product rooms or completed-adapter claims. Shared primitives do not merge industrial evidence with game state, clocks or release authority.
-
-Work by **[Giason Pooni](https://github.com/giasonpooni)** retains contributor and upstream attribution. Each repository keeps its own implementation, status and licence. The organizational relationship does not assert a separately incorporated subsidiary; project links do not imply hosted services or released games.
+[Notations Systems Terminal](https://github.com/giasonpooni/Notations-Systems-Terminal) composes supported work. This repository retains its own mathematical implementation. The firm's operational domains and Cartesian Graphics' interactive worlds, simulation and digital-IP programme remain distinct applications. Shared geometry does not merge industrial evidence with game state or creative release decisions. [Organization profile](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/PUBLIC_POSITIONING.md).
 
 ## Role, contribution and status
 
-| Field | This project |
-| --- | --- |
-| Role | Specialist geometry and path-sensitivity tool; portfolio categories: **Research** and **Simulation**. |
-| Author's work | Mathematical formulation, computational implementation, transfer-map and covariance experiments, reference comparisons and diagnostics. |
-| Runtime identity | Existing **`geodesic_testbed`** package and interfaces; repository branding does not rename them. |
-| Status | Research software with bounded supported surface models and explicitly documented numerical limits; NET alias registration is separate implementation work. |
+Research software for geometry and path sensitivity, with declared model and numerical limits. Original work includes mathematical formulation, implementation, transfer-map/covariance experiments, reference comparisons and diagnostics. Runtime identity **`geodesic_testbed`**, NET / `net` / `ciw`, recorded operations and historical pins are retained.
 
 ## What this contributes
 
-The project connects a supported surface and initial conditions to a path,
-its sensitivity, and inspectable numerical checks. Its reference comparisons,
-convergence studies and covariance assumptions remain part of the instrument's
-scientific scope—not conclusions inferred from an attractive rendering.
+The meaningful output is not just an attractive curve: it is a trajectory accompanied by the assumptions and checks needed to assess it. Numerical agreement, covariance validity and physical validation remain different claims.
 
-In the intended **expert input → reviewed specification → typed work → observed execution → verification → authorized integration/release** workflow, this repository supplies declared geometry operations. NET coordinates supported operations while Godot or Bevy owns interactive state and Blender authors assets. These are integration applications, not a claim that CSR accepts any Blender mesh or supplies a universal game-navigation solver.
+NET can coordinate qualified geometry operations while Blender authors assets and Godot or Bevy owns application state. Python, Julia, Rust and C++ are possible specialist implementations, not four mandatory runtimes. No automatic language translation, proof guarantee or CUDA acceleration is introduced by this profile.
 
-Typed composition must respect the metric, coordinates, frames, units, uncertainty and supported model. It is not automatic cross-language translation or a proved universal category-theoretic framework. Optional C++–Rust–Python–Julia bindings do not require every project to run four runtimes. NET / `net` / `ciw`, CSR and historical operation identities remain intact.
+## Research profile
 
-Evidence, operation specifications, execution attempts and verification records remain distinct. General expertise capture, dependency-aware rebuilding and secured agent workers remain development targets; logical containers and MCP interfaces are not OS isolation. Measure accepted, integrated useful work against human effort, cost, rework and domain-specific validation. A successful 1792 workload does not establish physical validity for another domain.
+**Question:** which geometric and uncertainty properties survive a supported transformation, and where does a local approximation fail?
+
+Use closed-form references where available, convergence studies, perturbation sweeps and invariant diagnostics. Compare error against step size, initial perturbation and chart/regime boundaries; retain refusals and counterexamples. An empirical error envelope is not a global theorem or a claim that a rendering validates the physical model.
+
+The broader programme studies composition and representation using bounded specimens like this one. Performance work should separate numerical accuracy from runtime, memory and transfer cost, with exact provider/hardware identities. [Research protocol](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
 
 ## Quickstart and technical reference
 
-The complete existing installation instructions, experiments, equations,
-validation scope and implementation notes are preserved **verbatim** in
-[TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md), unchanged by this update. Relative documentation and
-figure links keep their original root base. Use the documented setup/profile
-for the experiment being run; a recorded numerical check is not physical
-validation or a cross-platform performance guarantee.
+[TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md) retains the complete existing setup, experiments, equations, validation scope and numerical limitations **unchanged**. Use the instructions for the selected experiment/profile. Its root-relative figures and documentation links retain their original base.
 
-[NET](https://github.com/giasonpooni/Notations-Systems-Terminal) remains the
-workbench. This repository, formerly `Curved-Surface-Runtime`, retains its own mathematics, tests and implementation.
+This update changes no source, tests, dependencies, operation contract or workflow and claims no new numerical, physical or performance qualification. Evidence, specifications, execution attempts and verification remain separate.
 
 ## Copyright and attribution
 
-**© 2026 Giason Pooni, for original contributions.** The Notation Systems and
-Cartesian Graphics relationship does not claim ownership over third-party tools
-or inherited code. Contributor and upstream copyright notices remain in force.
-
-The existing [LICENSE](LICENSE), source notices and third-party terms continue
-to govern the code and included materials. This documentation update does not
-relicense the project, add a blanket “all rights reserved” restriction, or
-change the rights already granted by those terms.
+**© 2026 Giason Pooni, for original contributions.** Contributor and upstream notices remain in force. The [LICENSE](LICENSE), source notices and third-party terms continue to govern the materials. The organization/IP positioning transfers no rights, changes no legal status and does not relicense the project.
