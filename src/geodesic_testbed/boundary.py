@@ -168,6 +168,7 @@ CONSUMERS: tuple[str, ...] = (
     "geodesic_testbed.applications",
     "geodesic_testbed.tolerances",
     "geodesic_testbed.reports",
+    "geodesic_testbed.microtools",
     "geodesic_testbed.polyline_view",
     "geodesic_testbed.blender_view",
     "csr_polyline_view",
