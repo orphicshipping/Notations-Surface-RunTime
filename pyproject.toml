@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MPL-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "giasonpooni" }]
+authors = [{ name = "atomtrapping" }]
 keywords = [
   "differential-geometry",
   "geodesics",
@@ -28,7 +28,7 @@ figure = ["matplotlib>=3.8"]
 dev = ["matplotlib>=3.8", "pytest>=8", "ruff>=0.5"]
 
 [project.urls]
-Homepage = "https://github.com/giasonpooni/Curved-Surface-Geodesic-Sensitivity-Runtime"
+Homepage = "https://github.com/atomtrapping/Notations-Surface-RunTime"
 
 [project.scripts]
 geodesic-sensitivity-experiment = "geodesic_testbed.engine.cli:main"
@@ -39,6 +39,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/geodesic_testbed"]
+
+# A standalone consumer can be copied from the installed wheel into an engine
+# without installing the scientific provider in that engine's environment.
+[tool.hatch.build.targets.wheel.force-include]
+"src/csr_polyline_view.py" = "csr_polyline_view.py"
 
 # The version is declared once, in engine/contract.py, and read from there:
 # a literal here as well would be a second source of truth that drifts, and

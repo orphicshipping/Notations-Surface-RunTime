@@ -1,167 +1,117 @@
-# Curved Surface Runtime
+# Surface Path
 
-**A Notation Systems project.**
+**Explore paths on curved surfaces and how small changes alter their trajectories.**
 
-**Geodesic path sensitivity, uncertainty propagation, and replayable inspection
-planning for curved-surface engineering.**
+[Portfolio](https://notation.systems) · [Technical reference](TECHNICAL_REFERENCE.md) ·
+[Documentation](docs) · [Contribution guide](CONTRIBUTING.md) ·
+[Copyright and licence](#copyright-and-attribution)
 
-[notations.io](https://notations.io) · [Notations Engineering Terminal](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Numerical reference](NUMERICAL_REFERENCE.md) · [Component interfaces](docs/STACK_ROLE.md)
+## NET micro-tool
 
-**Curved Surface Runtime** is developed as a **Notation Systems project**.
-Notation Systems builds scientific and industrial tooling that connects models,
-measurements, computation, and inspectable results. This project supplies a
-focused geometry instrument: how an error in a path's starting position or
-heading propagates along a curved surface, with explicit numerical and
-first-order-validity limits. It is not a general-purpose physics engine.
+| Identity | Value |
+| --- | --- |
+| User-facing name | **Surface Path** |
+| Proposed NET operation | `geometry.surface_path` |
+| Implementation repository | `Curved-Surface-Runtime` |
+| Existing runtime | Curved Surface Runtime / CSR; `geodesic_testbed` |
+| Current scope | Numerical trajectories, first-order variation and uncertainty experiments on supported surface models |
 
-The project remains independently usable. **Notations Engineering Terminal** organizes
-investigations and exposes supported tools; this repository owns the geodesic/Jacobi
-calculation and its versioned transfer-record boundary. Clients and adapters consume
-those records rather than replacing the solver or its verification rules.
+The friendly name describes the geometry capability to expose through
+[Notations Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Systems-Terminal).
+The operation name is an interface target, **not a newly implemented command or
+proof of an installed adapter**. Existing documented interfaces remain the
+runnable entry points. Surface Path handles the declared curved-surface models;
+**Mesh Path** is the separate tool name for intrinsic paths on supported meshes.
 
-## Engineering use cases
+How does a small change in a path's initial position or heading propagate as
+the path moves along a curved surface? CSR studies that question using declared
+surface models, numerical trajectories and first-order variation.
 
-| Use case | Computational contribution | What remains separate |
-|---|---|---|
-| Curved-surface manufacturing | Propagate starting-pose tolerances into lateral and heading envelopes. | Servo dynamics, material response, and process qualification. |
-| Robotic or scanner-path planning | Compare declared candidate paths against explicit sampled limits. | Robot kinematics, collision checking, calibrated sensing, and motion authorization. |
-| Surface-model comparison | Diagnose curvature, integration-resolution, and first-order approximation effects. | Upstream surface reconstruction and physical validation. |
-| BIM-linked inspection | Supply retained, replayable path assessments to State Estimator for BIM. | IFC identity, building-state belief, and acceptance policy. |
+![Surface Path: Curved Surface Runtime parametric-surface testbed](figures/surfaces-testbed-v1.png)
 
-## Computational path
+*Repository experiment figure; not gameplay footage or a physical measurement.*
 
-```mermaid
-flowchart TD
-  S["Declared surface/chart or path-geometry-v1"] --> N["Geodesic/Jacobi calculation"]
-  N --> T["Transfer record: grid, units, frame, Phi, provenance"]
-  N --> D["Chart, convergence and invariant diagnostics"]
-  T --> B["Deterministic tolerance envelopes"]
-  T --> C["Declared covariance propagation"]
-  T --> I["Sampled inspection-plan comparison"]
-  I --> R["Retained report and explicit postprocessing replay"]
-```
+## Organization
 
-The transfer map carries **lateral offset and heading error**, not two
-interchangeable numbers. For the transverse Jacobi equation,
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
 
-```text
-j''(s) + K(gamma(s)) j(s) = 0
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
 
-Phi(s) = [[a(s), b(s)], [a'(s), b'(s)]]
-z(s) = Phi(s) z(0)
-```
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
 
-The exact equation has `det Phi = 1`; observed drift is a numerical diagnostic,
-not a correction imposed on the solver. Deterministic tolerance boxes and
-covariance propagation remain distinct operations. Frames, observation modes,
-calibration references, resolution, and validity limits are explicit.
+**Repository role:** Surface Path contributes declared curved surface trajectories, first order variation and uncertainty experiments to **Notations Laboratories**. It can inform simulation development across **Notations Manufacturing** and **Notations Gaming**, subject to its supported models. Scientific validation and gameplay state retain separate authority.
 
-![Curvature-aware path sensitivity on parametric surfaces](figures/surfaces-testbed-v1.png)
+## Role, contribution and status
 
-## Install and try
+| Field | This project |
+| --- | --- |
+| Role | Specialist geometry and path-sensitivity tool; portfolio categories: **Research** and **Simulation**. |
+| Author's work | Mathematical formulation, computational implementation, transfer-map and covariance experiments, reference comparisons and diagnostics. |
+| Runtime identity | Existing **`geodesic_testbed`** package and interfaces; the micro-tool name does not rename them. |
+| Status | Research software with bounded supported surface models and explicitly documented numerical limits; NET alias registration is separate implementation work. |
 
-Python 3.11+; NumPy is the core dependency.
+## What this contributes
 
-```bash
-git clone https://github.com/giasonpooni/Curved-Surface-Runtime.git
-cd Curved-Surface-Runtime
-python -m pip install -e ".[dev]"
-python -m pytest -m "not numerical"
-python -m pytest -m numerical
-```
+The project connects a supported surface and initial conditions to a path,
+its sensitivity, and inspectable numerical checks. Its reference comparisons,
+convergence studies and covariance assumptions remain part of the instrument's
+scientific scope—not conclusions inferred from an attractive rendering.
 
-```python
-import numpy as np
-from geodesic_testbed import Units, constant_curvature_trace
+In the wider workflow, NET can compose supported geometry operations while a
+Godot or Bevy project owns its interactive state and Blender owns authored assets.
+These are integration applications, not a claim that CSR already accepts any
+Blender mesh or provides a universal game-navigation solver.
 
-trace = constant_curvature_trace(np.linspace(0.0, 2.0, 21), curvature=0.0)
-record = trace.as_transfer_record(units=Units("m", "radian"))
-print(record.cross_track_error(max_lateral=0.001, max_heading=0.001)[-1])
-```
+Evidence, operation specifications, execution attempts and verification records
+remain distinct. This naming update changes no numerical contract, integration
+availability, evidence-admission rule or release authority.
 
-This plane fixture gives a first-order cross-track bound of 0.003 m at 2 m.
-It is a computational example, not a calibrated measurement.
+## Quickstart and technical reference
 
-## Replayable inspection exchange
+For direct array use, see [NumPy microtools](docs/NUMPY_MICROTOOLS.md):
+`sample_geodesic`, explicit display export, and optional engine consumers.
+These reference-path tools do not replace the existing retained-operation contracts.
 
-[The inspection extension](src/geodesic_testbed/inspection.py) consumes an explicit
-`surface-inspection-request-v1` and complete serialized transfer records. It reuses
-`assess_route`; it neither traces a new mesh path nor imports a BIM engine.
+The complete existing installation instructions, experiments, equations,
+validation scope and implementation notes are preserved **verbatim** in
+[TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md). Relative documentation and
+figure links keep their original root base. Use the documented setup/profile
+for the experiment being run; a recorded numerical check is not physical
+validation or a cross-platform performance guarantee.
 
-The narrow metre/radian profile supports 1–16 candidates and 2–4096 samples per
-record. A request commits full record contents, starting-pose tolerance, and positive
-limits for cross-track error, heading error, path length, and Wronskian drift.
-Candidate transfer frames and observation modes must agree. Failed candidates
-remain visible, with normalized utilization and a separately reported validity status.
+[NET](https://github.com/atomtrapping/Notations-Systems-Terminal) remains the
+workbench. This repository retains its own mathematics, tests and implementation.
 
-```bash
-python -m geodesic_testbed.inspection request.json records.json --output study.json
-```
+## Copyright and attribution
 
-`verify(report, expected_request)` performs **fresh record-postprocessing replay**
-and creates a separate verification occurrence. It requires the expected request
-independently and compares the full recomputed report. It does not rerun the
-originating surface integration, authenticate a producer, or create an SP1 proof.
+**© 2026 Giason Pooni, for original contributions.** Notation Systems Inc is the
+parent organization, not a claim of ownership over third-party tools
+or inherited code. Contributor and upstream copyright notices remain in force.
 
-[State Estimator for BIM](https://github.com/giasonpooni/State-Estimator-for-BIM)
-binds this planning result to a current world and IFC element. A mapping digest
-records an explicit association; it does not prove spatial registration. This
-extension has dedicated tests and a paired integration gate, not a qualified
-physical deployment or automatic registration of a terminal operation.
+The code is distributed under the **Mozilla Public License 2.0 (MPL-2.0)**.
+The existing [LICENSE](LICENSE), source notices and third-party terms continue
+to govern the code and included materials. This documentation update does not
+relicense the project, add a blanket “all rights reserved” restriction, or
+change the rights already granted by those terms.
 
-See [the inspection guide](docs/INSPECTION_EXCHANGE.md).
+## Instrument role
 
-## Numerical verification
+[Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) composes supported work. This repository retains its own mathematical implementation. The firm's operational domains and Notations Gaming's interactive worlds, simulation and digital-IP programme remain distinct applications. Shared geometry does not merge industrial evidence with game state or creative release decisions. [Current organization](#organization).
 
-The retained reference reports contain **345 declared checks across two stages,
-0 failed**. The existing CI regenerates and compares numerical evidence; the
-inspection extension's tests are additional, not part of that reference count.
+## Research profile
 
-| Retained numerical result | Reported bound or result |
-|---|---|
-| Imported-path constant-curvature anchors | Error at most 4.4e-13. |
-| Imported-path transfer determinant | Drift at most 2.5e-14. |
-| Declared curvature interpolation | Piecewise-linear order 1.9997; the monotone-cubic comparison differs by a factor of 580 at the coarsest tested grid. |
-| Validity-envelope comparison with the available closed form | Agreement within 0.72%. |
-| Re-probing the fitted validity bound | Declared tolerance reproduced within 1.3% in the reported cases. |
-| Declared correlated-noise example | 6.8% of the information of the independent-noise comparison. |
+**Question:** which geometric and uncertainty properties survive a supported transformation, and where does a local approximation fail?
 
-These figures describe the committed experiments, not universal performance
-bounds. The exact previous technical exposition, commands, interpretation,
-and numerical limitations are preserved in [Numerical reference](NUMERICAL_REFERENCE.md)
-with historical naming retained. See also [the boundary](docs/BOUNDARY.md),
-[measurement contracts](docs/MEASUREMENT.md), and [contributor invariants](CONTRIBUTING.md).
+Use closed-form references where available, convergence studies, perturbation sweeps and invariant diagnostics. Compare error against step size, initial perturbation and chart/regime boundaries; retain refusals and counterexamples. An empirical error envelope is not a global theorem or a claim that a rendering validates the physical model.
 
-## Scientific and operational boundaries
+The broader programme studies composition and representation using bounded specimens like this one. Performance work should separate numerical accuracy from runtime, memory and transfer cost, with exact provider/hardware identities. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
 
-A Jacobi field is first order; sampled limit satisfaction is not a continuous-path
-guarantee. A geodesic need not remain globally shortest. Chart truncation and
-unknown validity must not silently become success. No triangle-mesh solver,
-collision checker, sensor driver, material model, or physical validation is supplied.
+## Inspection interoperability
 
-Covariance validation remains strict: finite nonnegative variances, compatible
-zero rows/columns, dimensionless symmetry/PSD checks, and output revalidation.
-No clipping, jitter, averaging, or invented uncertainty repairs an invalid input.
-The new deterministic planning envelope does not replace the joint uncertainty
-or residual-analysis machinery.
-
-A replay is scoped to the computation it actually repeats. A digest is not a
-publisher signature or a proof of physical truth. Numerical results do not
-admit evidence, authorize construction, or command equipment. The project has
-no SP1 guest; external proof integration must qualify a separately specified claim.
-
-## Project identity and license
-
-Current repository: **Curved-Surface-Runtime**. The Python package
-`curved-surface-geodesic-sensitivity`, import `geodesic_testbed`, existing CLI,
-and historical record identities remain unchanged. The shorter name does not
-broaden the verified physics. The predecessor repository name is
-`Curved-Surface-Geodesic-Sensitivity-Runtime`.
-
-## License
-
-**Mozilla Public License 2.0** — see [LICENSE](LICENSE).
-
-**Project stewardship: Notation Systems.** Existing license and contributor
-notices remain unchanged. This positioning update does not relicense the
-runtime or any other component of the Notations ecosystem.
+The [bounded inspection interface](docs/INSPECTION_EXCHANGE.md) exposes existing
+report and retained-result fields for portable consumers. Read-only inspection
+does not change the numerical solver, execute instruments or admit evidence.
