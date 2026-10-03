@@ -31,16 +31,17 @@ surface models, numerical trajectories and first-order variation.
 
 *Repository experiment figure; not gameplay footage or a physical measurement.*
 
-## Notation Systems
+## Organization
 
-[notation.systems](https://notation.systems) is the portfolio umbrella for
-independent computational systems, simulation and interactive-software projects
-by **[Giason Pooni](https://github.com/giasonpooni)**. The website presents the
-work; each repository retains its own implementation, status and licence.
+**Notation Systems Inc** is the parent organization.
 
-Portfolio areas: **Games & Interactive · Simulation · Tools · Research · About**.
-Website publication and repository availability are separate; a project link
-does not imply that a hosted demo or released game exists.
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds. |
+| **Notations Manufacturing** | Industrial design, materials and manufacturing systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+This repository contributes curved surface geometry and path sensitivity experiments to **Notations Laboratories**, supporting industrial and interactive simulation applications across the divisions.
 
 ## Role, contribution and status
 
@@ -81,8 +82,8 @@ workbench. This repository retains its own mathematics, tests and implementation
 
 ## Copyright and attribution
 
-**© 2026 Giason Pooni, for original contributions.** Notation Systems is the
-independent project umbrella, not a claim of ownership over third-party tools
+**© 2026 Giason Pooni, for original contributions.** Notation Systems Inc is the
+parent organization, not a claim of ownership over third-party tools
 or inherited code. Contributor and upstream copyright notices remain in force.
 
 The existing [LICENSE](LICENSE), source notices and third-party terms continue
