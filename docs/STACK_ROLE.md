@@ -2,15 +2,15 @@
 
 Notation Systems develops computational instrumentation and evidence infrastructure for industrial and cyber-physical systems.
 This component owns **curvature-dependent path sensitivity**.
-[Notations Engineering Terminal (NET)](https://github.com/giasonpooni/Notations-Engineering-Terminal)
+[Notations Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Systems-Terminal)
 is the programmable scientific controller when this numerical instrument is
 composed with other projects. Its existing Python runtime remains `ciw`.
-The [stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md)
+The [stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md)
 locates components and distinguishes implemented paths from specifications.
 
 ## Relationship to NET
 
-The [controller architecture decision](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/1f5d2e6a1e58ca40074598f889b53e149e03d83e/docs/NET_CONTROLLER_BOUNDARY.md)
+The [controller architecture decision](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/1f5d2e6a1e58ca40074598f889b53e149e03d83e/docs/NET_CONTROLLER_BOUNDARY.md)
 defines the target hierarchy; this link pins the review revision. It does not
 establish a completed NET -> BIM -> CSR -> GSC execution path.
 
@@ -78,7 +78,7 @@ C0["Eligible starting-pose covariance C0"] --> P["Propagate Phi C0 Phi transpose
 
 Solid arrows show implemented numerical modules, conditional on their declared inputs. H specifies the observation coordinates. Signal covariance and noise R remain separate for resolvability, while the reported observation covariance is their sum. Covariance eligibility and positive noise requirements do not establish calibration. Focus diagnostics belong to the geometry; resolvability and acquisition timing also depend on the observation model and protocol. No physical sensor, command path or verification authority is represented.
 
-[Instrumentation diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+[Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Interoperability
 
