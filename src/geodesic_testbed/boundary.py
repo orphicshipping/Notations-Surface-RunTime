@@ -128,6 +128,7 @@ SUBSTRATE: tuple[str, ...] = (
     "geodesic_testbed.engine.imported_path",
     "geodesic_testbed.engine.analysis",
     "geodesic_testbed.jacobi",
+    "geodesic_testbed.numpy_api",
 )
 
 #: The contract itself: the vocabulary, the record, and the canonical form an
@@ -162,10 +163,14 @@ INSTRUMENT_FACING: tuple[str, ...] = (
 #: so they may not import :data:`INSTRUMENT_FACING` either -- a tolerance
 #: assessment that reached for an observation model would be deciding with a
 #: threshold that belongs to a protocol.
+#: Display-only projections are consumers too, not canonical contracts.
 CONSUMERS: tuple[str, ...] = (
     "geodesic_testbed.applications",
     "geodesic_testbed.tolerances",
     "geodesic_testbed.reports",
+    "geodesic_testbed.polyline_view",
+    "geodesic_testbed.blender_view",
+    "csr_polyline_view",
 )
 
 #: The harness: the experiment stages, the figures, the entry points, and this
@@ -228,7 +233,7 @@ def write_record(record: TransferRecord, path: str | Path, *, indent: int = 2) -
         json.dumps(record.to_dict(include_samples=True), indent=indent) + "\n",
         encoding="utf-8",
     )
-    return destination
+    return path
 
 
 def read_record(path: str | Path) -> TransferRecord:

@@ -1,0 +1,104 @@
+name: microtools native qualification
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: microtools-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blender:
+    name: Blender 4.5.3 isolated display consumer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Build scientific data in its own NumPy 2 environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts "$RUNNER_TEMP/csr-consumer"
+          python -m venv "$RUNNER_TEMP/csr-science"
+          science="$RUNNER_TEMP/csr-science/bin/python"
+          "$science" -m pip install --report artifacts/science-install.json numpy==2.3.5 .
+          "$science" tools/export_blender_fixtures.py artifacts/fixtures
+          "$science" -c 'import shutil, sys, csr_polyline_view as p; shutil.copyfile(p.__file__, sys.argv[1])' "$RUNNER_TEMP/csr-consumer/csr_polyline_view.py"
+          cmp src/csr_polyline_view.py "$RUNNER_TEMP/csr-consumer/csr_polyline_view.py"
+          "$science" -m pip freeze > artifacts/science-environment.txt
+          git rev-parse HEAD > artifacts/csr-checkout.txt
+      - name: Install hash-checked Blender in a separate NumPy 1 environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/csr-blender"
+          engine="$RUNNER_TEMP/csr-blender/bin/python"
+          mkdir -p "$RUNNER_TEMP/bpy-wheel"
+          "$engine" -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/bpy-wheel" bpy==4.5.3
+          wheel="$RUNNER_TEMP/bpy-wheel/bpy-4.5.3-cp311-cp311-manylinux_2_28_x86_64.whl"
+          echo "8badbbeacce3317ca45c0963aa660f2587e2b3b707f618f9ea9af217e4049ec7  $wheel" | sha256sum --check
+          "$engine" -m pip install --report artifacts/blender-install.json "$wheel" numpy==1.26.4
+          "$engine" -m pip check
+          "$engine" -m pip freeze > artifacts/blender-environment.txt
+      - name: Native Blender readback and refusal checks with no scientific provider installed
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$RUNNER_TEMP/csr-consumer" "$RUNNER_TEMP/csr-blender/bin/python" tools/check_blender_microtools.py artifacts/fixtures artifacts/blender-native.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: blender-microtools-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
+
+  composition:
+    name: Installed composition / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: csr
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: giasonpooni/Jacobian-Sensitivity-Testbed
+          ref: ca2bb547188f019e853290819e71d821405e268c
+          path: jspt
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+      - name: Install both actual packages without editable source overrides
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python -m pip install --report artifacts/composition-install.json numpy==2.3.5 ./csr ./jspt
+          python -m pip freeze > artifacts/composition-environment.txt
+          git -C csr rev-parse HEAD > artifacts/csr-checkout.txt
+          git -C jspt rev-parse HEAD > artifacts/jspt-checkout.txt
+      - name: Plane sphere and hyperbolic heading covariance
+        run: python csr/examples/engines/compose_heading_uncertainty.py artifacts/composition.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: provider-composition-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30

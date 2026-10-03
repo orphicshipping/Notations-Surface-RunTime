@@ -45,6 +45,7 @@ COUNT_IN_PROSE = re.compile(r"(\d+) declared checks(?: (across two stages))?")
 #: families in the stated direction.  ``"<="`` means the prose quotes a ceiling
 #: ("held to 6e-15"); ``">="`` means it quotes a floor ("converges at order
 #: 3.8"), where the claim is that no measurement falls below it.
+#: Former README claims now live in TECHNICAL_REFERENCE.md; bounds are unchanged.
 QUOTED_BOUNDS = (
     ("docs/INSTRUMENT.md", "4e-4", 4e-4, "<=", ("variation-coefficient",)),
     ("docs/INSTRUMENT.md", "3e-15", 3e-15, "<=", ("conjugate-point/jacobi-zero",)),
@@ -64,11 +65,14 @@ QUOTED_BOUNDS = (
         ">=",
         ("imported-path-interpolation-order/linear",),
     ),
-    ("README.md", "1.9997", 1.999, ">=", ("imported-path-interpolation-order/linear",)),
+    (
+        "TECHNICAL_REFERENCE.md", "1.9997", 1.999, ">=",
+        ("imported-path-interpolation-order/linear",),
+    ),
     ("docs/BOUNDARY.md", "580", 580.0, ">=", ("imported-path-interpolation-matters",)),
-    ("README.md", "580", 580.0, ">=", ("imported-path-interpolation-matters",)),
-    ("README.md", "4.4e-13", 4.4e-13, "<=", ("imported-path-anchor",)),
-    ("README.md", "2.5e-14", 2.5e-14, "<=", ("imported-path-determinant",)),
+    ("TECHNICAL_REFERENCE.md", "580", 580.0, ">=", ("imported-path-interpolation-matters",)),
+    ("TECHNICAL_REFERENCE.md", "4.4e-13", 4.4e-13, "<=", ("imported-path-anchor",)),
+    ("TECHNICAL_REFERENCE.md", "2.5e-14", 2.5e-14, "<=", ("imported-path-determinant",)),
     # The validity envelope: a ceiling on how far the measured bound is from the
     # closed form where one exists, and on the self-consistency residual where
     # one does not.
@@ -79,7 +83,10 @@ QUOTED_BOUNDS = (
         "<=",
         ("validity-envelope-matches-the-chord-form",),
     ),
-    ("README.md", "0.72%", 0.0072, "<=", ("validity-envelope-matches-the-chord-form",)),
+    (
+        "TECHNICAL_REFERENCE.md", "0.72%", 0.0072, "<=",
+        ("validity-envelope-matches-the-chord-form",),
+    ),
     (
         "docs/BOUNDARY.md",
         "1.3%",
@@ -87,7 +94,10 @@ QUOTED_BOUNDS = (
         "<=",
         ("validity-envelope-bound-is-self-consistent",),
     ),
-    ("README.md", "1.3%", 0.013, "<=", ("validity-envelope-bound-is-self-consistent",)),
+    (
+        "TECHNICAL_REFERENCE.md", "1.3%", 0.013, "<=",
+        ("validity-envelope-bound-is-self-consistent",),
+    ),
     # The cylinder's envelope is tighter than the plate's; the prose says
     # 15.7%, so the ratio must be at or below 0.8432.
     (
@@ -105,7 +115,7 @@ QUOTED_BOUNDS = (
         "<=",
         ("gramian-correlated-noise-carries-less",),
     ),
-    ("README.md", "6.8%", 0.068, "<=", ("gramian-correlated-noise-carries-less",)),
+    ("TECHNICAL_REFERENCE.md", "6.8%", 0.068, "<=", ("gramian-correlated-noise-carries-less",)),
 )
 
 
@@ -114,7 +124,9 @@ def _load(stage: str) -> dict:
 
 
 def _documents() -> list[Path]:
-    return sorted([ROOT / "README.md", *(ROOT / "docs").glob("*.md")])
+    return sorted([
+        ROOT / "README.md", ROOT / "TECHNICAL_REFERENCE.md", *(ROOT / "docs").glob("*.md"),
+    ])
 
 
 def _relative(path: Path) -> str:
@@ -128,6 +140,12 @@ def _values_for(prefixes: tuple[str, ...]) -> list[tuple[str, float]]:
             if check["id"].startswith(prefixes) and isinstance(check["value"], (int, float)):
                 found.append((check["id"], float(check["value"])))
     return found
+
+
+def test_every_bound_document_is_scanned_for_other_claims() -> None:
+    scanned = {_relative(path) for path in _documents()}
+    assert {document for document, *_ in QUOTED_BOUNDS} <= scanned
+    assert "README.md" in scanned and "TECHNICAL_REFERENCE.md" in scanned
 
 
 @pytest.mark.parametrize("document", _documents(), ids=_relative)

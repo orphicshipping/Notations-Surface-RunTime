@@ -40,6 +40,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/geodesic_testbed"]
 
+# A standalone consumer can be copied from the installed wheel into an engine
+# without installing the scientific provider in that engine's environment.
+[tool.hatch.build.targets.wheel.force-include]
+"src/csr_polyline_view.py" = "csr_polyline_view.py"
+
 # The version is declared once, in engine/contract.py, and read from there:
 # a literal here as well would be a second source of truth that drifts, and
 # did -- 0.2.0 against the 0.1.0 both reports carried.
