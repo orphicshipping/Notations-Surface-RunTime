@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MPL-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "giasonpooni" }]
+authors = [{ name = "atomtrapping" }]
 keywords = [
   "differential-geometry",
   "geodesics",
@@ -28,7 +28,7 @@ figure = ["matplotlib>=3.8"]
 dev = ["matplotlib>=3.8", "pytest>=8", "ruff>=0.5"]
 
 [project.urls]
-Homepage = "https://github.com/giasonpooni/Curved-Surface-Geodesic-Sensitivity-Runtime"
+Homepage = "https://github.com/atomtrapping/Notations-Surface-RunTime"
 
 [project.scripts]
 geodesic-sensitivity-experiment = "geodesic_testbed.engine.cli:main"

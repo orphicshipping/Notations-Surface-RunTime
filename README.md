@@ -17,7 +17,7 @@
 | Current scope | Numerical trajectories, first-order variation and uncertainty experiments on supported surface models |
 
 The friendly name describes the geometry capability to expose through
-[Notations Engineering Terminal (NET)](https://github.com/giasonpooni/Notations-Engineering-Terminal).
+[Notations Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Systems-Terminal).
 The operation name is an interface target, **not a newly implemented command or
 proof of an installed adapter**. Existing documented interfaces remain the
 runnable entry points. Surface Path handles the declared curved-surface models;
@@ -79,7 +79,7 @@ figure links keep their original root base. Use the documented setup/profile
 for the experiment being run; a recorded numerical check is not physical
 validation or a cross-platform performance guarantee.
 
-[NET](https://github.com/giasonpooni/Notations-Engineering-Terminal) remains the
+[NET](https://github.com/atomtrapping/Notations-Systems-Terminal) remains the
 workbench. This repository retains its own mathematics, tests and implementation.
 
 ## Copyright and attribution
