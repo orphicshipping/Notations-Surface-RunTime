@@ -1,0 +1,7 @@
+; SPDX-License-Identifier: MPL-2.0
+; Bounded resource test host, not a game world or a replacement NET runtime.
+config_version=5
+[application]
+config/name="Surface Path native qualification"
+[rendering]
+renderer/rendering_method="gl_compatibility"
