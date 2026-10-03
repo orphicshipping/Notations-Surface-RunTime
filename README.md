@@ -109,3 +109,9 @@ change the rights already granted by those terms.
 Use closed-form references where available, convergence studies, perturbation sweeps and invariant diagnostics. Compare error against step size, initial perturbation and chart/regime boundaries; retain refusals and counterexamples. An empirical error envelope is not a global theorem or a claim that a rendering validates the physical model.
 
 The broader programme studies composition and representation using bounded specimens like this one. Performance work should separate numerical accuracy from runtime, memory and transfer cost, with exact provider/hardware identities. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
+
+## Inspection interoperability
+
+The [bounded inspection interface](docs/INSPECTION_EXCHANGE.md) exposes existing
+report and retained-result fields for portable consumers. Read-only inspection
+does not change the numerical solver, execute instruments or admit evidence.

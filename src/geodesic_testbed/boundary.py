@@ -179,6 +179,7 @@ CONSUMERS: tuple[str, ...] = (
 #: listed, or every module could quietly claim to be it.
 HARNESS: tuple[str, ...] = (
     "geodesic_testbed.boundary",
+    "geodesic_testbed.inspection",
     "geodesic_testbed.engine.experiment",
     "geodesic_testbed.engine.experiment_surfaces",
     "geodesic_testbed.engine.figure",
