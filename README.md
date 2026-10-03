@@ -97,3 +97,15 @@ The existing [LICENSE](LICENSE), source notices and third-party terms continue
 to govern the code and included materials. This documentation update does not
 relicense the project, add a blanket “all rights reserved” restriction, or
 change the rights already granted by those terms.
+
+## Instrument role
+
+[Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) composes supported work. This repository retains its own mathematical implementation. The firm's operational domains and Notations Gaming's interactive worlds, simulation and digital-IP programme remain distinct applications. Shared geometry does not merge industrial evidence with game state or creative release decisions. [Current organization](#organization).
+
+## Research profile
+
+**Question:** which geometric and uncertainty properties survive a supported transformation, and where does a local approximation fail?
+
+Use closed-form references where available, convergence studies, perturbation sweeps and invariant diagnostics. Compare error against step size, initial perturbation and chart/regime boundaries; retain refusals and counterexamples. An empirical error envelope is not a global theorem or a claim that a rendering validates the physical model.
+
+The broader programme studies composition and representation using bounded specimens like this one. Performance work should separate numerical accuracy from runtime, memory and transfer cost, with exact provider/hardware identities. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
